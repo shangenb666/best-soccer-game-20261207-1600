@@ -1,6 +1,8 @@
 # Golden Boot Cup — 8 clubs, 88 named players, 3 modes, weather, stamina, crowd & commentary
 
 [![make.fun · best-soccer-game-20261207-1600](https://make.fun/badge/best-soccer-game-20261207-1600.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![rank](https://make.fun/badge/best-soccer-game-20261207-1600/shangenb666/best-soccer-game-20261207-1600/rank.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![reward](https://make.fun/badge/best-soccer-game-20261207-1600/shangenb666/best-soccer-game-20261207-1600/reward.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
 
 Entry for the make.fun bounty: **[Make the best soccer game](https://make.fun/bounty/best-soccer-game-20261207-1600)** — $100 pot, 50 places paid, judged head-to-head by an AI judge on screenshots and source outline.
 
