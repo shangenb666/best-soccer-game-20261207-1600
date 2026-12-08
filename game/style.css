@@ -1,0 +1,274 @@
+/* Golden Boot Cup: all styling. A night-match theme — deep navy panels, gold
+   accents, white text — so the menus read at a glance over the green pitch.
+   The canvas fills the window; the screens are overlays on top of it. On a
+   small window the team columns stack and the title shrinks, so the game still
+   plays on a laptop half-screen. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0a1224;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f8f9fa;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 14, 32, 0.55);
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.screen.active { display: flex; }
+
+/* Title screen */
+.title-wrap {
+  text-align: center;
+  max-width: 860px;
+  background: rgba(10, 18, 36, 0.82);
+  border: 2px solid rgba(255, 210, 63, 0.55);
+  border-radius: 18px;
+  padding: 28px 36px 22px;
+}
+
+.kicker {
+  letter-spacing: 0.35em;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffd23f;
+}
+
+.title-wrap h1 {
+  margin: 8px 0 4px;
+  font-size: 76px;
+  line-height: 0.95;
+  font-weight: 900;
+  font-style: italic;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.title-wrap h1 span { color: #ffd23f; }
+
+.tagline { margin: 6px 0 16px; color: #dbe7ff; font-size: 15px; }
+
+.team-strip {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.team-chip {
+  background: var(--c);
+  color: #fff;
+  border: 2px solid var(--t);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-weight: 800;
+  font-size: 13px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.menu-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+
+.menu-buttons.small button { font-size: 14px; padding: 8px 14px; }
+
+button {
+  font: inherit;
+  font-weight: 700;
+  color: #f8f9fa;
+  background: #24344d;
+  border: 2px solid #4a6285;
+  border-radius: 10px;
+  padding: 12px 20px;
+  cursor: pointer;
+}
+
+button:hover { background: #31456a; border-color: #ffd23f; }
+button.primary { background: #1e5fd6; border-color: #7aa5ff; }
+button.primary:hover { background: #2b6ff0; }
+
+.foot { color: #9fb3d1; font-size: 13px; margin: 8px 0 0; }
+
+/* Panels (help, achievements, half-time, full-time, trophy, pause) */
+.panel {
+  background: rgba(10, 18, 36, 0.94);
+  border: 2px solid rgba(255, 210, 63, 0.5);
+  border-radius: 16px;
+  padding: 26px 32px;
+  max-width: 640px;
+  width: 100%;
+  text-align: center;
+}
+
+.panel h2 { margin: 0 0 10px; font-size: 34px; }
+.panel h3 { margin: 18px 0 8px; color: #ffd23f; }
+.panel p { color: #dbe7ff; line-height: 1.5; }
+
+.scoreline { font-size: 26px; font-weight: 800; color: #fff; margin: 8px 0; }
+.scoreline.small { font-size: 18px; color: #9fb3d1; }
+.tip { font-size: 13px; color: #9fb3d1; }
+
+.help-table {
+  margin: 12px auto;
+  border-collapse: collapse;
+  text-align: left;
+  color: #dbe7ff;
+}
+
+.help-table td { padding: 6px 14px; border-bottom: 1px solid #24344d; }
+.help-table td:first-child { font-weight: 700; color: #ffd23f; }
+
+/* Team select */
+.select-wrap {
+  background: rgba(10, 18, 36, 0.94);
+  border: 2px solid rgba(255, 210, 63, 0.5);
+  border-radius: 16px;
+  padding: 22px 26px;
+  max-width: 1060px;
+  width: 100%;
+  max-height: 94vh;
+  overflow-y: auto;
+}
+
+.select-wrap h2 { margin: 0 0 12px; text-align: center; font-size: 28px; }
+
+.pick-cols {
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.pick-col { flex: 1; }
+.pick-col h3 { text-align: center; color: #ffd23f; margin: 4px 0 8px; font-size: 14px; letter-spacing: 0.2em; }
+.pick-vs {
+  align-self: center;
+  font-size: 30px;
+  font-weight: 900;
+  color: #ffd23f;
+  padding: 0 4px;
+}
+
+.team-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  background: #16233d;
+  border: 2px solid #33496e;
+  border-left: 8px solid var(--c);
+  border-radius: 10px;
+}
+
+.team-card:hover { border-color: #ffd23f; }
+.team-card.picked { border-color: #ffd23f; background: #1d3a6e; box-shadow: 0 0 0 2px #ffd23f inset; }
+
+.tc-name { display: block; font-size: 16px; font-weight: 800; }
+.tc-meta { display: block; font-size: 12px; color: #9fb3d1; margin-top: 2px; }
+.tc-style { display: block; font-size: 12px; color: #dbe7ff; font-style: italic; margin-top: 2px; }
+.tc-stars { display: block; font-size: 11px; color: #ffd23f; margin-top: 2px; }
+
+.options {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 14px 0 6px;
+  color: #dbe7ff;
+  font-size: 14px;
+}
+
+.options label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+
+.options select {
+  font: inherit;
+  background: #16233d;
+  color: #fff;
+  border: 2px solid #4a6285;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+/* Stats tables */
+.stats {
+  margin: 10px auto;
+  border-collapse: collapse;
+  min-width: 420px;
+  color: #dbe7ff;
+}
+
+.stats th { color: #ffd23f; padding: 6px 12px; border-bottom: 2px solid #ffd23f; }
+.stats td { padding: 5px 12px; border-bottom: 1px solid #24344d; text-align: center; }
+.stats td:nth-child(2) { color: #9fb3d1; font-size: 13px; }
+
+/* Achievements */
+.ach-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; }
+.ach {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #16233d;
+  border: 2px solid #33496e;
+  border-radius: 10px;
+  padding: 10px 12px;
+  opacity: 0.55;
+}
+.ach.got { opacity: 1; border-color: #ffd23f; }
+.ach-icon { font-size: 24px; }
+.ach-name { font-weight: 800; display: block; }
+.ach-desc { font-size: 12px; color: #9fb3d1; display: block; }
+
+/* Trophy screen */
+.trophy-cup { font-size: 84px; line-height: 1; }
+.trophy h2 { color: #ffd23f; }
+
+.bracket-game {
+  background: #16233d;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 6px auto;
+  max-width: 420px;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .title-wrap h1 { font-size: 48px; }
+  .pick-cols { flex-direction: column; }
+  .pick-vs { align-self: center; }
+  .ach-list { grid-template-columns: 1fr; }
+  .stats { min-width: 0; width: 100%; }
+}
